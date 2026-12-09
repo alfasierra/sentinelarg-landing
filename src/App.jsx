@@ -1128,8 +1128,17 @@ function App() {
                   <h4 className="text-xl font-bold text-white">Changelog — SentinelArg</h4>
 
                   <div className="border-l-2 border-[#8B0000] pl-4 space-y-2">
-                    <h5 className="text-lg font-bold text-white">v1.0.3 (2026-11-18)</h5>
+                    <h5 className="text-lg font-bold text-white">v1.0.4 (2026-12-10)</h5>
                     <ul className="list-disc pl-5 space-y-1 text-gray-300">
+                      <li><strong className="text-[#00FF00]">Nuevas funcionalidades:</strong> Motor Híbrido de Análisis (IA + Determinista) con fallback automático si la IA alucina. Guía de Explotación Metasploit verificada (CVE → módulo real). Archivo de mapeo externo editable (metasploit_mappings.json) sin recompilar.</li>
+                      <li><strong className="text-yellow-400">Correcciones:</strong> Fix en el guard de IA (rechaza respuestas que no coinciden con hallazgos reales). Fix en inyección de contexto (_msf_rows) en generador PDF. Fix en precarga de modelos Ollama (reintentos y mensajes de estado).</li>
+                      <li><strong className="text-blue-400">Mejoras técnicas:</strong> Fallback elegante garantizado (siempre hay reporte coherente). Optimización de recursos (valida coherencia antes de renderizar). Unificación de licencia PRO (IA + determinístico nativos).</li>
+                    </ul>
+                  </div>
+
+                  <div className="border-l-2 border-gray-600 pl-4 space-y-2">
+                    <h5 className="text-lg font-bold text-gray-300">v1.0.3 (2026-11-18)</h5>
+                    <ul className="list-disc pl-5 space-y-1 text-gray-400">
                       <li><strong className="text-[#00FF00]">Nuevas funcionalidades:</strong> Instalador nativo para Windows, scripts PowerShell, detección automática de GPU NVIDIA, exportación PDF/DOCX, análisis de IA con filtrado anti-alucinaciones, contexto Ollama ampliado a 8192 tokens.</li>
                       <li><strong className="text-yellow-400">Correcciones:</strong> Fix codificación ANSI en PDF, fix truncamiento de prompt en Ollama, fix crash por variable no definida, fix detección GPU AMD/Intel en WSL2, fix Nikto (libnet-ssleay-perl), fix Gobuster (wordlist dirb), fix race condition en healthcheck.</li>
                       <li><strong className="text-blue-400">Mejoras técnicas:</strong> Separación de docker-compose en base + override por GPU, scripts .bat con detección robusta de directorio, filtro anti-alucinación de CVEs, backup de datos con docker compose cp.</li>
@@ -1155,7 +1164,6 @@ function App() {
                   </div>
                 </div>
               )}
-            </div>
 
             <div className="p-4 border-t border-gray-700 bg-gray-800/50 flex justify-between items-center rounded-b-2xl">
               <p className="text-xs text-gray-500">¿Necesitas ayuda? <a href="mailto:soporte@sentinelarg.com.ar" className="text-[#00FFFF] hover:underline">soporte@sentinelarg.com.ar</a></p>

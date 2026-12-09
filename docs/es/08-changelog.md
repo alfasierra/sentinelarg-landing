@@ -1,7 +1,26 @@
-
-
 # Historial de Cambios (Changelog)
 
+## [1.0.4] - 2026-12-10
+
+### 🚀 Nuevas funcionalidades
+
+- **Motor Híbrido de Análisis (IA + Determinista):** Implementación de un sistema de respaldo determinístico. Si la IA falla las validaciones de coherencia (ej. alucina el conteo de severidades), el sistema genera automáticamente un reporte técnico preciso basado 100% en los hallazgos reales extraídos.
+- **Guía de Explotación Metasploit Verificada:** Nuevo módulo que mapea automáticamente los CVEs y servicios detectados a módulos de Metasploit reales y verificables (ej. CVE-2017-0143 → `exploit/windows/smb/ms17_010_eternalblue`), eliminando por completo las alucinaciones de herramientas de explotación.
+- **Archivo de Mapeo Externo (`metasploit_mappings.json`):** Base de datos de mapeos editable por el usuario/administrador, permitiendo añadir o actualizar exploits sin necesidad de modificar el código fuente o recompilar.
+
+### ✅ Correcciones
+
+- **Fix en el Guard de IA:** Corrección del validador de salida para que rechace correctamente y active el fallback cuando la respuesta de la IA no coincide con la cantidad real de hallazgos críticos/altos detectados por las herramientas.
+- **Fix en la inyección de contexto:** Corrección de errores de sintaxis y scope en la inyección de variables del sistema (`_msf_rows`) dentro del generador de reportes PDF.
+- **Fix en la precarga de modelos Ollama:** Mejora en el manejo de errores, reintentos y mensajes de estado durante la descarga inicial del modelo, evitando bloqueos silenciosos del contenedor.
+
+### 🔧 Mejoras técnicas
+
+- **Fallback Elegante Garantizado:** El sistema ahora garantiza que siempre se entregue un reporte profesional y coherente, ya sea generado por una IA que pasó las validaciones o por el motor determinístico de respaldo.
+- **Optimización de Recursos:** El motor valida la coherencia de los datos antes de intentar renderizar, ahorrando ciclos de CPU/GPU y evitando la generación de PDFs con datos inventados.
+- **Unificación de Licencia:** El producto ahora opera bajo una única licencia "PRO" estable, integrando las capacidades de IA y el motor determinístico de forma nativa y sin fallos.
+
+---
 ## [1.0.3] - 2026-11-18
 
 ### ✅ Correcciones Críticas
