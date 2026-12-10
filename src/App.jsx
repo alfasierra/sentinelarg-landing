@@ -1,4 +1,4 @@
-// src/App.jsx
+sentinelarg// src/App.jsx
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n';
@@ -30,7 +30,7 @@ function App() {
   const MP_LINK = "https://mpago.li/28jgy5y";
   const CREEM_LINK = "https://www.creem.io/payment/prod_3NR3RvGfTxihTnT8KfDHY4";
 
-  const LINUX_RELEASE_URL = "https://github.com/alfasierra/sentinelarg-landing/releases/download/v1.0.3/sentinelarg-v1.0.3-client.tar.gz";
+  const LINUX_RELEASE_URL = "https://github.com/alfasierra/sentinelarg-landing/releases/download/v1.0.4/sentinelarg-v1.0.4-client.tar.gz";
   const LINUX_WGET_CMD = `wget ${LINUX_RELEASE_URL}`;
   const [linuxCopied, setLinuxCopied] = useState(false);
 
@@ -227,7 +227,7 @@ function App() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
             </span>
-            v1.0.3 Disponible
+            v1.0.4 Disponible
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6">
             {t('hero.title', 'Pentesting Automatizado con Inteligencia Artificial')}
@@ -730,7 +730,7 @@ function App() {
               </div>
 
               <div className="bg-black/50 rounded-lg p-3 border border-slate-800 mb-3">
-                <p className="text-gray-300 font-mono text-sm mb-2">{t('downloads.linux.file', 'sentinelarg-linux-v1.0.3.tar.gz')}</p>
+                <p className="text-gray-300 font-mono text-sm mb-2">{t('downloads.linux.file', 'sentinelarg-linux-v1.0.4.tar.gz')}</p>
                 <p className="text-gray-500 text-xs">{t('downloads.linux.requires', 'Requiere: Docker + Docker Compose')}</p>
               </div>
 
@@ -759,7 +759,7 @@ function App() {
 
             {/* Tarjeta 2: Windows */}
             <div className="bg-slate-900 rounded-xl border border-slate-700 p-6 shadow-2xl flex flex-col relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-[#00FF00] text-black text-xs font-bold px-3 py-1 rounded-bl-lg">NUEVO v1.0.3</div>
+              <div className="absolute top-0 right-0 bg-[#00FF00] text-black text-xs font-bold px-3 py-1 rounded-bl-lg">NUEVO v1.0.4</div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-primary/20 rounded-lg">
                   <span className="text-3xl">🪟</span>
@@ -773,7 +773,7 @@ function App() {
                 <p className="text-[#00FF00] text-xs font-semibold">✅ {t('downloads.windows.transparency', 'Modelo de transparencia: auditable línea por línea')}</p>
               </div>
               <div className="space-y-3">
-                <a href="https://github.com/alfasierra/sentinelarg-landing/releases/download/windows_v1.0.3/SentinelArg_Windows.zip" className="w-full bg-primary hover:bg-sky-600 text-slate-900 font-bold py-3 px-4 rounded-lg transition flex items-center justify-center gap-2">
+                <a href="https://github.com/alfasierra/sentinelarg-landing/releases/download/windows_v1.0.4/SentinelArg_Windows.zip" className="w-full bg-primary hover:bg-sky-600 text-slate-900 font-bold py-3 px-4 rounded-lg transition flex items-center justify-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                   {t('downloads.windows.btn', 'Descargar .zip')}
                 </a>
