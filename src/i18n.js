@@ -231,7 +231,7 @@ const resources = {
         subtitle: "Recursos oficiales de SentinelArg Red AI. El uso de esta herramienta está restringido a auditorías autorizadas.",
         linux: {
           title: "Linux (Kali/Ubuntu/Debian)",
-          file: "sentinelarg-linux-v1.0.3.tar.gz",
+          file: "sentinelarg-linux-v1.0.4.tar.gz",
           requires: "Requiere: Docker + Docker Compose",
           wgetLabel: "Se recomienda ejecutar:",
           wgetCopy: "Copiar",
@@ -494,7 +494,7 @@ const resources = {
         subtitle: "Official SentinelArg Red AI resources. Use of this tool is restricted to authorized audits.",
         linux: {
           title: "Linux (Kali/Ubuntu/Debian)",
-          file: "sentinelarg-linux-v1.0.3.tar.gz",
+          file: "sentinelarg-linux-v1.0.4.tar.gz",
           requires: "Requires: Docker + Docker Compose",
           wgetLabel: "Recommended command:",
           wgetCopy: "Copy",
