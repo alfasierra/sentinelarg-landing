@@ -99,6 +99,60 @@ function App() {
     }
   };
 
+    // Estados para el trial automático
+  const [trialEmail, setTrialEmail] = useState('');
+  const [trialLoading, setTrialLoading] = useState(false);
+  const [trialSuccess, setTrialSuccess] = useState(false);
+  const [trialKey, setTrialKey] = useState('');
+  const [trialError, setTrialError] = useState(null);
+
+  const TRIAL_API_URL = 'https://sentinelarg.pythonanywhere.com/v1/trial';
+
+  const handleTrialSubmit = async (e) => {
+    e.preventDefault();
+    setTrialError(null);
+    setTrialLoading(true);
+
+    try {
+      const res = await fetch(TRIAL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trialEmail.trim().toLowerCase() }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        // Mapeo de códigos HTTP a mensajes i18n
+        const errorKey = {
+          400: 'trial.errorInvalid',
+          403: 'trial.errorDomain',
+          409: 'trial.errorAlreadyUsed',
+          429: 'trial.errorRateLimit',
+        }[res.status] || 'trial.errorUnknown';
+
+        setTrialError({
+          type: 'error',
+          message: t(errorKey, data.error || 'Error desconocido'),
+        });
+        return;
+      }
+
+      // Éxito
+      setTrialSuccess(true);
+      if (data.key) {
+        setTrialKey(data.key); // Fallback: Resend no envió, mostrar key
+      }
+      setTrialEmail('');
+    } catch (err) {
+      setTrialError({
+        type: 'error',
+        message: t('trial.errorConnection', 'Error de conexión. Verificá tu internet e intentá de nuevo.'),
+      });
+    } finally {
+      setTrialLoading(false);
+    }
+  };
   // Handler para el formulario de demo (sin filtro de email corporativo)
   const handleSubmitDemo = async (e) => {
     e.preventDefault();
@@ -182,7 +236,7 @@ function App() {
               <a href="#downloads" className="hover:text-primary transition">{t('nav.descargas', 'Descargas')}</a>
               <a href="https://docs.sentinelarg.com.ar" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition">Docs</a>
               <a href="#about-us" className="hover:text-primary transition">{t('nav.sobreNosotros', 'Sobre Nosotros')}</a>
-              <a href="#demo" className="hover:text-primary transition font-semibold text-[#00FF00]">{t('nav.solicitarDemo', 'Solicitar Demo')}</a>
+              <a href="#trial" className="hover:text-primary transition font-semibold text-[#00FF00]">{t('nav.solicitarDemo', 'Solicitar Trial')}</a>
               <div className="flex items-center space-x-1">
                 <button onClick={() => i18n.changeLanguage('es')} className={`px-2 py-1 text-xs rounded ${i18n.language.startsWith('es') ? 'bg-slate-700 text-white' : 'text-gray-400 hover:text-gray-200'}`}>ES</button>
                 <button onClick={() => i18n.changeLanguage('en')} className={`px-2 py-1 text-xs rounded ${i18n.language.startsWith('en') ? 'bg-slate-700 text-white' : 'text-gray-400 hover:text-gray-200'}`}>EN</button>
@@ -207,7 +261,7 @@ function App() {
               <a href="#downloads" className="block py-2 hover:text-primary">{t('nav.descargas', 'Descargas')}</a>
               <a href="https://docs.sentinelarg.com.ar" target="_blank" rel="noopener noreferrer" className="block py-2 hover:text-primary">Documentación</a>
               <a href="#about-us" className="block py-2 hover:text-primary">{t('nav.sobreNosotros', 'Sobre Nosotros')}</a>
-              <a href="#demo" className="block py-2 hover:text-primary font-semibold text-[#00FF00]">{t('nav.solicitarDemo', 'Solicitar Demo')}</a>
+              <a href="#trial" className="hover:text-primary transition font-semibold text-[#00FF00]">{t('nav.solicitarDemo', 'Solicitar Trial')}</a>
               <div className="flex justify-center space-x-2 mt-4">
                 <button onClick={() => { i18n.changeLanguage('es'); setIsMenuOpen(false); }} className={`px-2 py-1 text-xs rounded ${i18n.language.startsWith('es') ? 'bg-slate-700 text-white' : 'text-gray-400'}`}>ES</button>
                 <button onClick={() => { i18n.changeLanguage('en'); setIsMenuOpen(false); }} className={`px-2 py-1 text-xs rounded ${i18n.language.startsWith('en') ? 'bg-slate-700 text-white' : 'text-gray-400'}`}>EN</button>
@@ -531,180 +585,97 @@ function App() {
         </div>
       </section>
 
-      {/* SECCIÓN: Solicitar Licencia de Evaluación (Demo 7 días) */}
-      <section id="demo" className="py-20 bg-darker border-t border-slate-800">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* SECCIÓN: Trial Automático (14 días) */}
+      <section id="trial" className="py-20 bg-darker border-t border-slate-800">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="inline-block mb-4">
               <span className="bg-[#00FF00]/10 text-[#00FF00] border border-[#00FF00]/30 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wide">
-                7 días gratis
+                14 días gratis
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white">
-              {t('demo.title', 'Solicitar Licencia de Evaluación')}
+              {t('trial.title', 'Probá SentinelArg gratis por 14 días')}
             </h2>
             <div className="w-20 h-1 bg-[#8B0000] mx-auto mt-4"></div>
             <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-              {t('demo.subtitle', 'Obtené una licencia gratuita de 7 días para evaluar SentinelArg Red AI en tu entorno. Te contactaremos en menos de 24 horas hábiles.')}
+              {t('trial.subtitle', 'Acceso completo a todas las funcionalidades Pro, sin tarjeta de crédito. Recibí tu clave al instante.')}
             </p>
           </div>
 
-          {submitSuccessDemo ? (
-            <div className="bg-emerald-900/30 border border-emerald-700 text-emerald-300 p-8 rounded-xl text-center">
-              <svg className="w-16 h-16 mx-auto mb-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p className="text-lg font-semibold">
-                {t('demo.form.success', '¡Gracias! Recibimos tu solicitud. Te enviaremos la licencia de evaluación a tu email en las próximas 24 horas hábiles.')}
-              </p>
-            </div>
-          ) : (
-            <form
-              name="demo-request"
-              method="post"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
-              onSubmit={handleSubmitDemo}
-              className="bg-slate-900/50 border border-slate-700 rounded-xl p-6 md:p-8 space-y-5"
-            >
-              <input type="hidden" name="form-name" value="demo-request" />
-              <input type="hidden" name="bot-field" />
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="demo-name" className="block text-sm font-medium text-gray-300 mb-1">
-                    {t('demo.form.name', 'Nombre completo')} <span className="text-[#8B0000]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="demo-name"
-                    name="name"
-                    required
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                  />
+          <div className="bg-slate-900/50 border border-slate-700 rounded-xl p-6 md:p-8">
+            {trialSuccess ? (
+              trialKey ? (
+                <div className="text-center">
+                  <p className="text-emerald-300 mb-3">{t('trial.successWithKey', 'Tu clave de trial (copiala y guardala):')}</p>
+                  <div className="bg-black/60 border border-[#00FF00]/40 rounded-lg p-4 font-mono text-[#00FF00] text-xl tracking-wider break-all">
+                    {trialKey}
+                  </div>
+                  <p className="text-gray-400 text-sm mt-4">{t('trial.keyInstructions', 'Usá esta clave en el script de activación de tu instalación.')}</p>
                 </div>
-                <div>
-                  <label htmlFor="demo-company" className="block text-sm font-medium text-gray-300 mb-1">
-                    {t('demo.form.company', 'Empresa')} <span className="text-[#8B0000]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="demo-company"
-                    name="company"
-                    required
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                  />
+              ) : (
+                <div className="bg-emerald-900/30 border border-emerald-700 text-emerald-300 p-6 rounded-lg text-center">
+                  <p className="text-lg font-semibold">{t('trial.successEmail', 'Revisá tu email (incluyendo spam) para ver tu clave de trial.')}</p>
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              )
+            ) : (
+              <form onSubmit={handleTrialSubmit} className="space-y-5">
                 <div>
-                  <label htmlFor="demo-role" className="block text-sm font-medium text-gray-300 mb-1">
-                    {t('demo.form.role', 'Cargo / Rol')} <span className="text-[#8B0000]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="demo-role"
-                    name="role"
-                    required
-                    placeholder={t('demo.form.rolePlaceholder', 'Ej: CISO, Pentester, Sysadmin')}
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="demo-email" className="block text-sm font-medium text-gray-300 mb-1">
-                    {t('demo.form.email', 'Email corporativo')} <span className="text-[#8B0000]">*</span>
+                  <label htmlFor="trial-email" className="block text-sm font-medium text-gray-300 mb-2">
+                    {t('trial.emailLabel', 'Tu email profesional')}
                   </label>
                   <input
                     type="email"
-                    id="demo-email"
-                    name="email"
+                    id="trial-email"
+                    value={trialEmail}
+                    onChange={(e) => setTrialEmail(e.target.value)}
                     required
-                    placeholder="tu.nombre@empresa.com"
-                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
+                    placeholder={t('trial.emailPlaceholder', 'vos@empresa.com')}
+                    className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00FF00] focus:border-transparent text-white"
                   />
-                  <p className="mt-1 text-xs text-gray-500">
-                    {t('demo.form.emailHint', 'Te enviaremos la licencia a este email. Un correo corporativo agiliza la validación.')}
-                  </p>
                 </div>
-              </div>
 
-              <div>
-                <label htmlFor="demo-phone" className="block text-sm font-medium text-gray-300 mb-1">
-                  {t('demo.form.phone', 'Teléfono / WhatsApp')}
-                </label>
-                <input
-                  type="tel"
-                  id="demo-phone"
-                  name="phone"
-                  placeholder="+54 11 1234-5678"
-                  className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                />
-                <p className="mt-1 text-xs text-gray-500">
-                  {t('demo.form.phoneHint', 'Opcional, pero nos ayuda a contactarte más rápido.')}
-                </p>
-              </div>
-
-              <div>
-                <label htmlFor="demo-source" className="block text-sm font-medium text-gray-300 mb-1">
-                  {t('demo.form.source', '¿Cómo conociste SentinelArg?')}
-                </label>
-                <select
-                  id="demo-source"
-                  name="source"
-                  className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                >
-                  <option value="">{t('demo.form.sourcePlaceholder', 'Selecciona una opción')}</option>
-                  <option value="google">{t('demo.form.source_google', 'Búsqueda en Google')}</option>
-                  <option value="colleague">{t('demo.form.source_colleague', 'Recomendación de un colega')}</option>
-                  <option value="social">{t('demo.form.source_social', 'Redes sociales (LinkedIn / Twitter)')}</option>
-                  <option value="event">{t('demo.form.source_event', 'Evento / Conferencia')}</option>
-                  <option value="article">{t('demo.form.source_article', 'Artículo / Blog')}</option>
-                  <option value="other">{t('demo.form.source_other', 'Otro')}</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="demo-evaluate" className="block text-sm font-medium text-gray-300 mb-1">
-                  {t('demo.form.evaluate', '¿Qué querés evaluar?')}
-                </label>
-                <textarea
-                  id="demo-evaluate"
-                  name="evaluate"
-                  rows="4"
-                  placeholder={t('demo.form.evaluatePlaceholder', 'Contanos brevemente tu caso de uso, tamaño de la infraestructura, o qué te gustaría probar primero...')}
-                  className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmittingDemo}
-                className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition flex items-center justify-center gap-2 ${
-                  isSubmittingDemo
-                    ? 'bg-slate-600 cursor-not-allowed text-gray-400'
-                    : 'bg-[#8B0000] hover:bg-red-800 text-white shadow-lg shadow-red-900/30'
-                }`}
-              >
-                {isSubmittingDemo ? (
-                  <>
-                    <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    {t('demo.form.sending', 'Enviando solicitud...')}
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                    </svg>
-                    {t('demo.form.send', 'Solicitar licencia de 7 días')}
-                  </>
+                {trialError && (
+                  <div className={`p-3 rounded-lg text-sm ${
+                    trialError.type === 'error' 
+                      ? 'bg-red-900/30 border border-red-700 text-red-300' 
+                      : 'bg-emerald-900/30 border border-emerald-700 text-emerald-300'
+                  }`}>
+                    {trialError.message}
+                  </div>
                 )}
-              </button>
-            </form>
-          )}
+
+                <button
+                  type="submit"
+                  disabled={trialLoading}
+                  className={`w-full py-4 px-6 rounded-lg font-bold text-lg transition flex items-center justify-center gap-2 ${
+                    trialLoading
+                      ? 'bg-slate-600 cursor-not-allowed text-gray-400'
+                      : 'bg-[#8B0000] hover:bg-red-800 text-white shadow-lg shadow-red-900/30'
+                  }`}
+                >
+                  {trialLoading ? (
+                    <>
+                      <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      {t('trial.sending', 'Enviando...')}
+                    </>
+                  ) : (
+                    <>
+                      🚀 {t('trial.submit', 'Solicitar trial de 14 días')}
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+
+          <p className="text-center text-gray-500 text-xs mt-4">
+            {t('trial.terms', 'Al solicitar el trial aceptás nuestros')}{' '}
+            <a href="/terms" className="text-[#00FFFF] hover:underline">{t('footer.terms', 'términos de uso')}</a>.
+          </p>
         </div>
       </section>
 

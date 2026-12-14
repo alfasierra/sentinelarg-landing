@@ -13,7 +13,7 @@ const resources = {
         descargas: "Descargas",
         sobreNosotros: "Sobre Nosotros",
         trabajaConNosotros: "Trabaja con Nosotros",
-        solicitarDemo: "Solicitar Demo"
+        solicitarDemo: "Solicitar Trial"
       },
       hero: {
         title: "Pentesting Automatizado con Inteligencia Artificial",
@@ -84,40 +84,23 @@ const resources = {
         desc2: "Desarrollamos SentinelArg desde cero para empresas que necesitan protección avanzada sin complejidad innecesaria.",
         signature: "El equipo de SentinelArg"
       },
-      demo: {
-        title: "Solicitar Licencia de Evaluación",
-        subtitle: "Obtené una licencia gratuita de 7 días para evaluar SentinelArg Red AI en tu entorno. Te contactaremos en menos de 24 horas hábiles.",
-        form: {
-          name: "Nombre completo",
-          company: "Empresa",
-          role: "Cargo / Rol",
-          rolePlaceholder: "Ej: CISO, Pentester, Sysadmin",
-          email: "Email corporativo",
-          emailHint: "Te enviaremos la licencia a este email. Un correo corporativo agiliza la validación.",
-          phone: "Teléfono / WhatsApp",
-          phoneHint: "Opcional, pero nos ayuda a contactarte más rápido.",
-          source: "¿Cómo conociste SentinelArg?",
-          sourcePlaceholder: "Selecciona una opción",
-          source_google: "Búsqueda en Google",
-          source_colleague: "Recomendación de un colega",
-          source_social: "Redes sociales (LinkedIn / Twitter)",
-          source_event: "Evento / Conferencia",
-          source_article: "Artículo / Blog",
-          source_other: "Otro",
-          evaluate: "¿Qué querés evaluar?",
-          evaluatePlaceholder: "Contanos brevemente tu caso de uso, tamaño de la infraestructura, o qué te gustaría probar primero...",
-          sending: "Enviando solicitud...",
-          send: "Solicitar licencia de 7 días",
-          success: "¡Gracias! Recibimos tu solicitud. Te enviaremos la licencia de evaluación a tu email en las próximas 24 horas hábiles."
-        }
-      },
-      form: {
-        name: "Nombre completo",
-        email: "Correo electrónico",
-        company: "Empresa",
-        message: "Mensaje (opcional)",
+      trial: {
+        title: "Probá SentinelArg gratis por 14 días",
+        subtitle: "Acceso completo a todas las funcionalidades Pro, sin tarjeta de crédito. Recibí tu clave al instante.",
+        emailLabel: "Tu email profesional",
+        emailPlaceholder: "vos@empresa.com",
+        submit: "Solicitar trial de 14 días",
         sending: "Enviando...",
-        send: "Enviar solicitud"
+        successEmail: "Revisá tu email (incluyendo spam) para ver tu clave de trial.",
+        successWithKey: "Tu clave de trial (copiala y guardala):",
+        keyInstructions: "Usá esta clave en el script de activación de tu instalación.",
+        terms: "Al solicitar el trial aceptás nuestros",
+        errorInvalid: "Email inválido. Verificá el formato.",
+        errorDomain: "Este dominio de email no está aceptado para trials.",
+        errorAlreadyUsed: "Este email ya usó un trial anteriormente.",
+        errorRateLimit: "Demasiadas solicitudes. Intentá más tarde.",
+        errorUnknown: "Error desconocido. Intentá de nuevo.",
+        errorConnection: "Error de conexión. Verificá tu internet e intentá de nuevo."
       },
       careers: {
         title: "Trabaja con Nosotros",
@@ -276,7 +259,7 @@ const resources = {
         descargas: "Downloads",
         sobreNosotros: "About Us",
         trabajaConNosotros: "Careers",
-        solicitarDemo: "Request Demo"
+        solicitarDemo: "Request Trial"
       },
       hero: {
         title: "Automated Pentesting with Artificial Intelligence",
@@ -347,40 +330,23 @@ const resources = {
         desc2: "We developed SentinelArg from scratch for companies that need advanced protection without unnecessary complexity.",
         signature: "The SentinelArg Team"
       },
-      demo: {
-        title: "Request Evaluation License",
-        subtitle: "Get a free 7-day license to evaluate SentinelArg Red AI in your environment. We will contact you within 24 business hours.",
-        form: {
-          name: "Full name",
-          company: "Company",
-          role: "Position / Role",
-          rolePlaceholder: "e.g. CISO, Pentester, Sysadmin",
-          email: "Corporate email",
-          emailHint: "We will send the license to this email. A corporate email speeds up validation.",
-          phone: "Phone / WhatsApp",
-          phoneHint: "Optional, but helps us contact you faster.",
-          source: "How did you hear about SentinelArg?",
-          sourcePlaceholder: "Select an option",
-          source_google: "Google search",
-          source_colleague: "Colleague recommendation",
-          source_social: "Social media (LinkedIn / Twitter)",
-          source_event: "Event / Conference",
-          source_article: "Article / Blog",
-          source_other: "Other",
-          evaluate: "What do you want to evaluate?",
-          evaluatePlaceholder: "Briefly describe your use case, infrastructure size, or what you'd like to test first...",
-          sending: "Sending request...",
-          send: "Request 7-day license",
-          success: "Thank you! We received your request. We will send the evaluation license to your email within 24 business hours."
-        }
-      },
-      form: {
-        name: "Full Name",
-        email: "Email Address",
-        company: "Company",
-        message: "Message (optional)",
+      trial: {
+        title: "Try SentinelArg free for 14 days",
+        subtitle: "Full access to all Pro features, no credit card required. Get your key instantly.",
+        emailLabel: "Your professional email",
+        emailPlaceholder: "you@company.com",
+        submit: "Request 14-day trial",
         sending: "Sending...",
-        send: "Send Request"
+        successEmail: "Check your email (including spam) for your trial key.",
+        successWithKey: "Your trial key (copy and save it):",
+        keyInstructions: "Use this key in the activation script of your installation.",
+        terms: "By requesting the trial you agree to our",
+        errorInvalid: "Invalid email. Please check the format.",
+        errorDomain: "This email domain is not accepted for trials.",
+        errorAlreadyUsed: "This email has already used a trial.",
+        errorRateLimit: "Too many requests. Please try again later.",
+        errorUnknown: "Unknown error. Please try again.",
+        errorConnection: "Connection error. Please check your internet and try again."
       },
       careers: {
         title: "Work With Us",
