@@ -444,8 +444,8 @@ function App() {
                 <p className="text-gray-400 text-sm mt-1">{t('videos.v2.desc', 'Reportes ejecutivos con CVEs y CVSS')}</p>
                 <a
                   href="#report"
-                  className="inline-flex items-center text-[#00FF00] hover:text-white text-sm font-semibold mt-3 transition"
-                >
+                  className="inline-flex items-center text-[#00FF00] hover:text-white text-sm font-semibold mt-3 transition">
+                
                   {t('videos.v2.viewReport', 'Ver informe de ejemplo')}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
