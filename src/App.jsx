@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n';
+import ReportPreview from './components/ReportPreview';
 
 function App() {
   const { t } = useTranslation();
@@ -422,6 +423,7 @@ function App() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Video 1: Escaneo */}
             <div className="bg-dark rounded-xl overflow-hidden border border-slate-800 shadow-lg">
               <div className="aspect-video">
                 <iframe className="w-full h-full" src="https://www.youtube.com/embed/2tP9zfLcF6o" title="sentinelarg linuxscan" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -431,6 +433,8 @@ function App() {
                 <p className="text-gray-400 text-sm mt-1">{t('videos.v1.desc', 'Demostración del flujo completo de pentesting')}</p>
               </div>
             </div>
+
+            {/* Video 2: Reportes + link al informe */}
             <div className="bg-dark rounded-xl overflow-hidden border border-slate-800 shadow-lg">
               <div className="aspect-video">
                 <iframe className="w-full h-full" src="https://www.youtube.com/embed/OQVOaQbJAFw" title="Reporte" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -438,8 +442,19 @@ function App() {
               <div className="p-4">
                 <h3 className="text-white font-bold text-lg">{t('videos.v2.title', 'Generación de Reportes PDF')}</h3>
                 <p className="text-gray-400 text-sm mt-1">{t('videos.v2.desc', 'Reportes ejecutivos con CVEs y CVSS')}</p>
+                <a
+                  href="#report"
+                  className="inline-flex items-center text-[#00FF00] hover:text-white text-sm font-semibold mt-3 transition"
+                >
+                  {t('videos.v2.viewReport', 'Ver informe de ejemplo')}
+                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
               </div>
             </div>
+
+            {/* Video 3: IA */}
             <div className="bg-dark rounded-xl overflow-hidden border border-slate-800 shadow-lg">
               <div className="aspect-video">
                 <iframe className="w-full h-full" src="https://www.youtube.com/embed/k6Ub66BYdPY" title="Análisis con IA Local" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -449,6 +464,8 @@ function App() {
                 <p className="text-gray-400 text-sm mt-1">{t('videos.v3.desc', 'Priorización inteligente de vulnerabilidades')}</p>
               </div>
             </div>
+
+            {/* Video 4: Exploit Lab */}
             <div className="bg-dark rounded-xl overflow-hidden border border-slate-800 shadow-lg">
               <div className="aspect-video">
                 <iframe className="w-full h-full" src="https://www.youtube.com/embed/PoWqr05Zq0E" title="Exploit_lab" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
@@ -464,6 +481,22 @@ function App() {
               {t('videos.back', '← Volver a Red AI')}
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* SECCIÓN: Informe de Ejemplo (Navegable) */}
+      <section id="report" className="py-20 bg-dark/50 border-t border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
+              {t('report.title', 'Así se ve un informe real')}
+            </h2>
+            <div className="w-20 h-1 bg-[#8B0000] mx-auto mt-4"></div>
+            <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
+              {t('report.subtitle', 'Navegá por las páginas de un informe generado por SentinelArg Pro. Datos reales, mapeo de compliance y guía de explotación verificada contra CISA KEV.')}
+            </p>
+          </div>
+          <ReportPreview />
         </div>
       </section>
 
